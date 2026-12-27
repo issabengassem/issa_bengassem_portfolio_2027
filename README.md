@@ -26,7 +26,6 @@ A modern, interactive portfolio website built with cutting-edge web technologies
 - Project cards open a details drawer.
 - **Floating Elements**: Smooth floating animation in hero section
 - **Scroll Progress**: Visual progress bar at top of page
-- **Custom Cursor**: Glowing cursor that responds to interactive elements
 - **Page Transitions**: Smooth fade-in effects
 
 ### Functionality

@@ -62,7 +62,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollReveal();
     // Project hover and drawers are handled in interactions.js.
     initContactForm();
-    initCustomCursor();
     initNavigation();
     initDocuments();
     initCurrentYear();
@@ -388,67 +387,6 @@ if (!document.querySelector('style[data-notifications]')) {
         }
     `;
     document.head.appendChild(style);
-}
-
-// ============================================
-// CUSTOM CURSOR GLOW
-// ============================================
-
-function initCustomCursor() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(pointer: coarse)').matches) {
-        return;
-    }
-
-    const cursorGlow = document.createElement('div');
-    cursorGlow.style.cssText = `
-        position: fixed;
-        width: 40px;
-        height: 40px;
-        background: radial-gradient(circle, rgba(176, 228, 204, 0.4) 0%, transparent 70%);
-        border: 2px solid rgba(64, 138, 113, 0.6);
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 9999;
-        display: none;
-        box-shadow: 0 0 30px rgba(64, 138, 113, 0.3);
-        transform: translate3d(-50%, -50%, 0);
-        will-change: transform;
-    `;
-    
-    document.body.appendChild(cursorGlow);
-    let mouseX = 0;
-    let mouseY = 0;
-    let cursorTicking = false;
-    
-    document.addEventListener('mousemove', (e) => {
-        cursorGlow.style.display = 'block';
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-
-        if (!cursorTicking) {
-            window.requestAnimationFrame(() => {
-                cursorGlow.style.left = mouseX + 'px';
-                cursorGlow.style.top = mouseY + 'px';
-                cursorTicking = false;
-            });
-            cursorTicking = true;
-        }
-    }, { passive: true });
-    
-    document.addEventListener('mouseleave', () => {
-        cursorGlow.style.display = 'none';
-    });
-    
-    // Hide cursor on interactive elements
-    document.addEventListener('mouseover', (e) => {
-        if (e.target.matches('a, button, input, textarea, [role="button"]')) {
-            cursorGlow.style.opacity = '0.5';
-            cursorGlow.style.borderColor = 'rgba(176, 228, 204, 0.8)';
-        } else {
-            cursorGlow.style.opacity = '1';
-            cursorGlow.style.borderColor = 'rgba(64, 138, 113, 0.6)';
-        }
-    });
 }
 
 // ============================================
