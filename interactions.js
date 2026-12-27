@@ -14,21 +14,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     dialog.addEventListener('close', () => {
         document.body.classList.remove('drawer-open');
-        opener?.focus();
+        opener?.focus({preventScroll:true});
     });
     const open = (html, trigger) => {
         opener = trigger;
         content.innerHTML = html;
         content.querySelector('h3, h2').id = 'drawer-title';
+        content.querySelectorAll('a[href$=".pdf"]').forEach(prepareOnIntent);
         dialog.showModal();
+        dialog.scrollTop = 0;
         document.body.classList.add('drawer-open');
         dialog.querySelector('button').focus();
     };
     document.querySelectorAll('.project-card').forEach(card => {
         const button = document.createElement('button');
         button.className = 'project-link details-button';
-        button.textContent = 'Project details';
-        button.setAttribute('aria-label', 'View details for ' + card.querySelector('h3').textContent);
+        localeUpdates.push(() => {
+            button.textContent = t('Project details', 'Voir les détails');
+            button.setAttribute('aria-label', t('View details for ', 'Voir les détails du projet ') + card.querySelector('h3').textContent);
+        });
         button.addEventListener('click', () => {
             const copy = card.querySelector('.project-content').cloneNode(true);
             copy.querySelector('.details-button')?.remove();
@@ -65,13 +69,12 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const previous = document.createElement('button');
     previous.textContent = '‹';
-    previous.setAttribute('aria-label', 'Previous certification');
     previous.onclick = () => move(index - 1);
     controls.append(previous);
     const dots = slides.map((slide, position) => {
         const dot = document.createElement('button');
         dot.className = 'slider-dot';
-        dot.setAttribute('aria-label', 'Show ' + slide.querySelector('h3').textContent);
+        localeUpdates.push(() => dot.setAttribute('aria-label', t('Show ', 'Afficher ') + slide.querySelector('h3').textContent));
         dot.setAttribute('aria-pressed', String(position === 0));
         dot.onclick = () => move(position);
         controls.append(dot);
@@ -79,7 +82,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const next = document.createElement('button');
     next.textContent = '›';
-    next.setAttribute('aria-label', 'Next certification');
     next.onclick = () => move(index + 1);
     controls.append(next);
     certificates.after(controls);
@@ -95,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('#education .timeline-marker').forEach((marker, position) => {
         marker.textContent = position === 0 ? '1' : '✓';
-        marker.setAttribute('aria-label', position === 0 ? 'In progress' : 'Completed');
+        localeUpdates.push(() => marker.setAttribute('aria-label', position === 0 ? t('In progress','En cours') : t('Completed','Terminé')));
     });
     const languages = document.querySelector('#languages');
     const fills = [...languages.querySelectorAll('.proficiency-fill')];
@@ -114,25 +116,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const top = document.createElement('button');
     top.className = 'back-to-top';
     top.textContent = '↑';
-    top.setAttribute('aria-label', 'Back to top');
     top.onclick = () => window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     document.body.append(top);
     const legal = document.createElement('div');
     legal.className = 'legal-bar';
     const copyright = document.createElement('span');
-    copyright.textContent = '© ' + new Date().getFullYear() + ' Issa Bengassem. All rights reserved.';
     legal.append(copyright);
-    const notices = {
-        Terms: 'This portfolio presents my work and experience. Contact me to discuss permission to reuse portfolio materials.',
-        Privacy: 'Contact links open external services, which apply their own privacy policies. Google Fonts and the icon CDN receive network requests when this page loads.',
-        'Cookie notice': 'This site stores your theme preference in local storage. External sites linked from the portfolio may use cookies.'
-    };
-    Object.entries(notices).forEach(([title, message]) => {
+    localeUpdates.push(() => {
+        dialog.querySelector('.drawer-close').setAttribute('aria-label', t('Close', 'Fermer'));
+        top.setAttribute('aria-label', t('Back to top', 'Haut de page'));
+        previous.setAttribute('aria-label', t('Previous certification', 'Certificat précédent'));
+        next.setAttribute('aria-label', t('Next certification', 'Certificat suivant'));
+        copyright.textContent = '© ' + new Date().getFullYear() + ' Issa Bengassem. ' + t('All rights reserved.', 'Tous droits réservés.');
+    });
+    const notices = [
+        [['Terms', 'Conditions'], ['This portfolio presents my work and experience. Contact me to discuss permission to reuse portfolio materials.',
+            'Ce portfolio présente mes projets et mon parcours. Contactez-moi pour toute demande de réutilisation.']],
+        [['Privacy', 'Confidentialité'], ['The contact form uses EmailJS to deliver your message. External sites apply their own privacy policies.',
+            'Le formulaire utilise EmailJS pour transmettre votre message. Les sites externes appliquent leurs propres politiques de confidentialité.']],
+        [['Cookie notice', 'Cookies'], ['This site stores your theme and language preferences locally. Linked sites may use cookies.',
+            'Ce site enregistre vos préférences de thème et de langue dans votre navigateur. Les sites externes peuvent utiliser des cookies.']]
+    ];
+    notices.forEach(([title, message]) => {
         const button = document.createElement('button');
-        button.textContent = title;
-        button.onclick = () => open('<h2>' + title + '</h2><p>' + message + '</p>', button);
+        localeUpdates.push(() => { button.textContent = t(...title); });
+        button.onclick = () => open('<h2>' + t(...title) + '</h2><p>' + t(...message) + '</p>', button);
         legal.append(button);
     });
+    syncLanguage();
     document.querySelector('footer').append(legal);
     let previousY = window.scrollY;
     let scheduled = false;

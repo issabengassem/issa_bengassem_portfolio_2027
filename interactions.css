@@ -44,3 +44,57 @@ button:active { transform: scale(.97); }
   *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .section,.glass-card { opacity: 1 !important; transform: none !important; }
 }
+
+
+.locale-switch:not([hidden]) { display:flex; align-items:center; padding:3px; border-radius:2rem; border:1px solid var(--glass-border); background:var(--glass-bg); }
+.locale-switch button { background:none; border:0; border-radius:1.5rem; min-width:38px; min-height:32px; color:var(--text-primary); cursor:pointer; font-size:.76rem; font-weight:600; }
+.locale-switch [aria-pressed="true"] { color:#071210; background:var(--accent); }
+[data-theme="light"] .locale-switch [aria-pressed="true"] { background:#175946; color:white; }
+[data-theme="light"] :is(.theme-btn,.drawer-close,.back-to-top,.slider-controls button,.legal-bar button,.drawer-content h3,.copy-address,.document-view header button) { color:#12553e; }
+[data-theme="light"] .project-drawer,[data-theme="light"] .back-to-top { background:var(--bg); }
+[data-theme="light"] .slider-dot[aria-pressed="true"]::after { background:#123e32; }
+.copy-address { color:var(--accent); background:none; border:0; font-size:.92rem; font-weight:600; cursor:pointer; padding:.6rem 0; margin-bottom:1.3rem; }
+.copy-address:hover { text-decoration:underline; }
+.project-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr)); }
+.project-link { display:flex; justify-content:center; align-items:center; gap:.45rem; line-height:1.35; min-height:44px; }
+@media(min-width:901px) and (max-width:1100px) {
+  .nav-container { gap:.75rem; padding-inline:1.25rem; }
+  .nav-menu { gap:1.1vw; }
+  .nav-link { font-size:.88rem; }
+}
+@media(max-width:900px) {
+  [data-theme="light"] .nav-menu.open { background:var(--bg); }
+}
+@media(max-width:440px) {
+  .nav-actions { gap:.45rem; }
+  .nav-container { gap:.6rem; }
+  .locale-switch button { min-width:33px; }
+  .hero-kicker:lang(fr) { font-size:.68rem; }
+}
+
+/* Keep the document toolbar accessible while zooming. */
+html:has(.document-view[open], .project-drawer[open]) { overflow:hidden; scrollbar-gutter:stable; }
+.document-view {
+  position:fixed; margin:auto; padding:0; width:min(94vw,1080px); height:92dvh;
+  max-width:100%; max-height:100dvh; background:var(--bg); color:var(--text-primary);
+  border:1px solid var(--glass-border); border-radius:var(--radius-lg); overflow:hidden;
+}
+.document-view[open] { display:flex; flex-direction:column; animation:fadeIn .14s ease; }
+.document-view::backdrop { background:#030807bf; backdrop-filter:blur(5px); }
+.document-view header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.75rem 1.25rem; border-bottom:1px solid var(--glass-border); }
+.document-view h2 { font-size:1.1rem; color:var(--text-primary); margin:0; }
+.document-view header button { flex:none; width:44px; height:44px; font-size:1.7rem; line-height:1; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--accent); border-radius:50%; cursor:pointer; }
+.viewer-body { display:flex; flex-direction:column; flex:1; min-height:0; }
+.preview-tools { display:flex; gap:.6rem; padding:.7rem; flex-wrap:wrap; }
+.preview-tools>* { flex:1 auto; padding:.5rem; text-align:center; min-height:44px; display:flex; align-items:center; justify-content:center; color:var(--text-primary); text-decoration:none; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius-sm); cursor:pointer; font-weight:500; font-size:.9rem; }
+.preview-tools>[hidden] { display:none; }
+.preview-tools>*:hover,.document-view header button:hover { border-color:var(--primary); }
+.sheet { overflow:auto; overscroll-behavior:contain; flex:1; min-height:0; background:var(--surface); text-align:center; }
+.sheet img { display:block; width:100%; height:100%; object-fit:contain; cursor:zoom-in; }
+.sheet img.zoomed { width:max(1200px,100%); max-width:none; height:auto; cursor:zoom-out; }
+@media(max-width:600px) {
+  .document-view { width:100%; height:100dvh; border-radius:0; }
+  .preview-tools { gap:.35rem; padding:.5rem; }
+  .preview-tools>* { font-size:.76rem; padding:.4rem; }
+  .document-view h2 { font-size:1rem; }
+}

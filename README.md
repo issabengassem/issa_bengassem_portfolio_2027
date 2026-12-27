@@ -9,7 +9,7 @@ A modern, interactive portfolio website built with cutting-edge web technologies
 - **Accent Color**: Soft Green (#408A71)
 - **Secondary Accent**: Mint (#B0E4CC)
 - **UI Style**: Glassmorphism with soft green glow
-- **Typography**: Clean, modern fonts (Inter, Poppins, JetBrains Mono)
+- **Typography**: Clean, modern fonts (Inter, JetBrains Mono)
 
 ### Visual Effects
 - ✨ Floating particle background with neural network aesthetic
@@ -23,13 +23,18 @@ A modern, interactive portfolio website built with cutting-edge web technologies
 
 ### Animations & Interactions
 - **Typing Animation**: Hero title types out character by character
-- **3D Tilt Cards**: Project cards tilt on mouse movement
+- Project cards open a details drawer.
 - **Floating Elements**: Smooth floating animation in hero section
 - **Scroll Progress**: Visual progress bar at top of page
 - **Custom Cursor**: Glowing cursor that responds to interactive elements
 - **Page Transitions**: Smooth fade-in effects
 
 ### Functionality
+
+The EN/FR switch and the theme control remember visitor preferences locally. Each project has a details drawer and a GitHub link. CV and certificate previews support zoom, opening the full document and downloading the original.
+
+Keep the original CV in the root directory, its smaller PDF in `assets/documents` and both CV image sizes in `assets/previews` in sync. Update the version query on both CV links when these files change. Fonts and icons are served from `assets/fonts`. The contact form sends messages through EmailJS only on submission.
+
 - 🌙 **Dark/Light Theme Toggle**: Switch between themes with localStorage persistence
 - 📊 **Scroll Reveal Animations**: Sections fade in as you scroll
 - 💬 **Contact Form**: Functional form with validation and notifications
@@ -179,7 +184,7 @@ Modify animation speeds in CSS:
 - No external data collection
 - No trackers or analytics
 - All data is client-side
-- Contact form messages are not stored (in this demo)
+- The contact form sends the message through EmailJS.
 
 ## 📄 License
 
@@ -196,7 +201,6 @@ For issues or questions:
 ## 🚀 Future Enhancements
 
 Potential additions:
-- Backend form submission
 - Blog section with posts
 - Dark mode animation transitions
 - Multi-language support

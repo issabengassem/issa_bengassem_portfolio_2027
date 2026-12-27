@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes, maximum-scale=5">
-    <title>Issa Bengassem | AI Engineer Portfolio</title>
-    <meta name="description" content="Issa Bengassem is a Data Science and Artificial Intelligence engineering student building data pipelines, machine learning workflows, and intelligent full-stack systems.">
+    <title data-fr="Issa Bengassem — Portfolio d’ingénieur en IA">Issa Bengassem | AI Engineer Portfolio</title>
+    <meta data-fr-content="Issa Bengassem, élève ingénieur en science des données et en intelligence artificielle. Découvrez mes projets de traitement de données, d’apprentissage automatique et de développement web." name="description" content="Issa Bengassem is a Data Science and Artificial Intelligence engineering student building data pipelines, machine learning workflows, and intelligent full-stack systems.">
     <meta name="author" content="Issa Bengassem">
     <meta name="keywords" content="Issa Bengassem, Data Engineer, AI Engineer, Data Science, Machine Learning, Python, SQL, Morocco">
     <meta name="theme-color" content="#091413">
@@ -13,36 +13,39 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Issa Bengassem">
-    <meta property="og:title" content="Issa Bengassem | Data & AI Engineer">
-    <meta property="og:description" content="Portfolio of Data Science and Artificial Intelligence engineering work, projects, certifications, and contact details.">
+    <meta data-fr-content="Issa Bengassem — Données et intelligence artificielle" property="og:title" content="Issa Bengassem | Data & AI Engineer">
+    <meta data-fr-content="Mes projets, mes expériences, mes certifications et ma formation en science des données et en intelligence artificielle." property="og:description" content="Portfolio of Data Science and Artificial Intelligence engineering work, projects, certifications, and contact details.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="me.png">
+    <meta property="og:image" content="assets/portrait.webp">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://issabengassem.com">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%233FA17E'>IB</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="assets/ib.svg">
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+            if (localStorage.getItem('portfolio-lang') === 'fr') document.documentElement.lang = 'fr';
+        } catch {}
+    </script>
+    <link rel="preload" href="assets/portrait.webp" as="image" fetchpriority="high">
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="interactions.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="preload" as="image" href="me.png">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <script defer type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script defer src="script.js"></script>
+    <script defer src="interactions.js"></script>
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a data-fr="Aller au contenu" class="skip-link" href="#main">Skip to content</a>
     <!-- Navigation -->
-    <nav class="navbar" aria-label="Primary navigation">
+    <nav data-fr-aria-label="Navigation principale" class="navbar" aria-label="Primary navigation">
         <div class="nav-container">
-            <a class="logo" href="#hero" aria-label="Issa Bengassem home">IB</a>
+            <a data-fr-aria-label="Issa Bengassem — Accueil" class="logo" href="#hero" aria-label="Issa Bengassem home">IB</a>
             <ul class="nav-menu" id="nav-menu">
-                <li><a href="#hero" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#certificates" class="nav-link">Certificates</a></li>
-                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a data-fr="Accueil" href="#hero" class="nav-link">Home</a></li>
+                <li><a data-fr="À propos" href="#about" class="nav-link">About</a></li>
+                <li><a data-fr="Compétences" href="#skills" class="nav-link">Skills</a></li>
+                <li><a data-fr="Projets" href="#projects" class="nav-link">Projects</a></li>
+                <li><a data-fr="Certificats" href="#certificates" class="nav-link">Certificates</a></li>
+                <li><a data-fr="Formation" href="#education" class="nav-link">Education</a></li>
                 <li><a href="#cv" class="nav-link">CV</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
@@ -50,6 +53,10 @@
                 <button id="theme-btn" class="theme-btn" type="button" aria-label="Switch color theme">
                     <i class="fas fa-moon"></i>
                 </button>
+                <div data-fr-aria-label="Langue" class="locale-switch" role="group" aria-label="Language" hidden>
+                    <button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
+                    <button type="button" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+                </div>
                 <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-menu" aria-expanded="false">
                     <span></span>
                     <span></span>
@@ -71,63 +78,62 @@
         <div class="hero-grid-bg" aria-hidden="true"></div>
         <div class="hero-content">
             <div class="hero-text">
-                <p class="hero-kicker"><i class="fas fa-database"></i> Data engineering + applied AI</p>
+                <p data-fr="Ingénierie des données et IA appliquée" class="hero-kicker"><i class="fas fa-database"></i> Data engineering + applied AI</p>
                 <h1 class="hero-title" id="hero-title">
                     <span class="typing-text">Issa Bengassem</span>
                 </h1>
-                <p class="hero-subtitle">Data Science & Artificial Intelligence Engineer</p>
-                <p class="hero-description">I build reliable data pipelines, ML-ready datasets, and intelligent systems using data, machine learning, and modern technologies.</p>
-                <div class="hero-stack" aria-label="Core technologies">
+                <p data-fr="Ingénieur en science des données et intelligence artificielle" class="hero-subtitle">Data Science & Artificial Intelligence Engineer</p>
+                <p data-fr="Je conçois des pipelines de données fiables, prépare des jeux de données pour l’apprentissage automatique et développe des systèmes intelligents." class="hero-description">I build reliable data pipelines, ML-ready datasets, and intelligent systems using data, machine learning, and modern technologies.</p>
+                <div data-fr-aria-label="Technologies principales" class="hero-stack" aria-label="Core technologies">
                     <span>Python</span>
                     <span>SQL</span>
-                    <span>Machine Learning</span>
+                    <span data-fr="Apprentissage automatique">Machine Learning</span>
                     <span>Big Data</span>
                 </div>
                 <div class="hero-buttons">
-                    <a class="btn btn-primary" href="#projects">
+                    <a data-fr="Voir mes projets" class="btn btn-primary" href="#projects">
                         <i class="fas fa-layer-group"></i> View Projects
                     </a>
-                    <a class="btn btn-glass" href="#contact">
+                    <a data-fr="Me contacter" class="btn btn-glass" href="#contact">
                         <i class="fas fa-paper-plane"></i> Contact Me
                     </a>
-                    <a class="hero-resume-link" href="./issa-bengassem-ensaagadir-sdbdia2-english.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open my CV in a new tab">
+                    <a data-fr="Voir mon CV" class="hero-resume-link" href="assets/documents/Issa-Bengassem-CV.pdf?v=89b3b4cf" data-download="issa-bengassem-ensaagadir-sdbdia2-english.pdf?v=89b3b4cf" target="_blank" rel="noopener noreferrer">
                         <i class="fas fa-file-arrow-down"></i> Open CV
                     </a>
                 </div>
-                <div class="hero-signals" aria-label="Professional focus areas">
+                <div data-fr-aria-label="Domaines de spécialisation" class="hero-signals" aria-label="Professional focus areas">
                     <div class="signal">
-                        <span class="signal-value">Data</span>
-                        <span class="signal-label">Pipelines & modeling</span>
+                        <span data-fr="Données" class="signal-value">Data</span>
+                        <span data-fr="Pipelines et modélisation" class="signal-label">Pipelines & modeling</span>
                     </div>
                     <div class="signal">
-                        <span class="signal-value">AI</span>
-                        <span class="signal-label">ML workflows</span>
+                        <span data-fr="IA" class="signal-value">AI</span>
+                        <span data-fr="Processus d’apprentissage" class="signal-label">ML workflows</span>
                     </div>
                     <div class="signal">
-                        <span class="signal-value">Full-stack</span>
-                        <span class="signal-label">APIs & interfaces</span>
+                        <span data-fr="Full stack" class="signal-value">Full-stack</span>
+                        <span data-fr="API et interfaces" class="signal-label">APIs & interfaces</span>
                     </div>
                 </div>
             </div>
             <div class="hero-visual">
                 <div class="profile-image-container">
                     <picture>
-                        <source srcset="me.png" type="image/png">
-                        <img src="me.png" alt="Portrait of Issa Bengassem" class="profile-image" width="1844" height="2304" decoding="async" fetchpriority="high">
+                        <img data-fr-alt="Portrait d’Issa Bengassem" src="assets/portrait.webp" alt="Portrait of Issa Bengassem" class="profile-image" width="1844" height="2304" decoding="async" fetchpriority="high">
                     </picture>
                     <div class="profile-ring" aria-hidden="true"></div>
                     <div class="hero-panel hero-panel-top" aria-hidden="true">
                         <i class="fas fa-brain"></i>
-                        <span>ML Workflows</span>
+                        <span data-fr="Apprentissage automatique">ML Workflows</span>
                     </div>
                     <div class="hero-panel hero-panel-bottom" aria-hidden="true">
                         <i class="fas fa-code-branch"></i>
-                        <span>Data Systems</span>
+                        <span data-fr="Systèmes de données">Data Systems</span>
                     </div>
                     <div class="hero-orbit" aria-hidden="true">
                         <span>ETL</span>
                         <span>SQL</span>
-                        <span>AI</span>
+                        <span data-fr="IA">AI</span>
                     </div>
                 </div>
             </div>
@@ -137,9 +143,9 @@
     <!-- About Section -->
     <section id="about" class="section about-section">
         <div class="container">
-            <h2 class="section-title">About Me</h2>
+            <h2 data-fr="À propos de moi" class="section-title">About Me</h2>
             <div class="about-content glass-card">
-                <p>I&rsquo;m a fourth-year Data Science and Artificial Intelligence engineering student at ENSA Agadir. I build data pipelines that catch errors before reporting and automation that reduces repetitive work, from sorting leads to handling customer questions.</p>
+                <p data-fr="Je suis en quatrième année de formation d’ingénieur en science des données et intelligence artificielle à l’ENSA d’Agadir. Je conçois des pipelines de données qui détectent les erreurs avant la production des rapports. J’automatise aussi des tâches répétitives comme le tri des prospects et les réponses aux clients.">I&rsquo;m a fourth-year Data Science and Artificial Intelligence engineering student at ENSA Agadir. I build data pipelines that catch errors before reporting and automation that reduces repetitive work, from sorting leads to handling customer questions.</p>
             </div>
         </div>
     </section>
@@ -147,39 +153,39 @@
     <!-- Skills Section -->
     <section id="skills" class="section skills-section">
         <div class="container">
-            <h2 class="section-title">Skills & Expertise</h2>
+            <h2 data-fr="Compétences et savoir-faire" class="section-title">Skills & Expertise</h2>
             <div class="skills-grid">
                 <div class="skill-category glass-card">
-                    <h3><i class="fas fa-code"></i> Programming</h3>
+                    <h3 data-fr="Programmation"><i class="fas fa-code"></i> Programming</h3>
                     <div class="skill-items"><span class="skill-badge">Python</span><span class="skill-badge">SQL</span><span class="skill-badge">Java</span><span class="skill-badge">JavaScript</span></div>
                 </div>
                 <div class="skill-category glass-card">
-                    <h3><i class="fas fa-database"></i> Databases</h3>
-                    <div class="skill-items"><span class="skill-badge">Database design and internals</span><span class="skill-badge">MySQL</span><span class="skill-badge">PostgreSQL</span><span class="skill-badge">Oracle SQL</span><span class="skill-badge">MongoDB</span><span class="skill-badge">Vector databases</span></div>
+                    <h3 data-fr="Bases de données"><i class="fas fa-database"></i> Databases</h3>
+                    <div class="skill-items"><span data-fr="Conception et fonctionnement des bases de données" class="skill-badge">Database design and internals</span><span class="skill-badge">MySQL</span><span class="skill-badge">PostgreSQL</span><span class="skill-badge">Oracle SQL</span><span class="skill-badge">MongoDB</span><span data-fr="Bases de données vectorielles" class="skill-badge">Vector databases</span></div>
                 </div>
                 <div class="skill-category glass-card">
-                    <h3><i class="fas fa-layer-group"></i> Data engineering</h3>
-                    <div class="skill-items"><span class="skill-badge">ETL</span><span class="skill-badge">Data warehousing</span><span class="skill-badge">Big data</span><span class="skill-badge">PySpark</span><span class="skill-badge">Apache Kafka</span><span class="skill-badge">Apache Airflow</span></div>
+                    <h3 data-fr="Ingénierie des données"><i class="fas fa-layer-group"></i> Data engineering</h3>
+                    <div class="skill-items"><span class="skill-badge">ETL</span><span data-fr="Entrepôts de données" class="skill-badge">Data warehousing</span><span class="skill-badge">Big data</span><span class="skill-badge">PySpark</span><span class="skill-badge">Apache Kafka</span><span class="skill-badge">Apache Airflow</span></div>
                 </div>
                 <div class="skill-category glass-card">
-                    <h3><i class="fas fa-chart-bar"></i> Analytics &amp; BI</h3>
-                    <div class="skill-items"><span class="skill-badge">Data mining</span><span class="skill-badge">Statistics</span><span class="skill-badge">Power BI</span><span class="skill-badge">NumPy</span><span class="skill-badge">pandas</span><span class="skill-badge">Matplotlib</span></div>
+                    <h3 data-fr="Analyse et informatique décisionnelle"><i class="fas fa-chart-bar"></i> Analytics &amp; BI</h3>
+                    <div class="skill-items"><span data-fr="Fouille de données" class="skill-badge">Data mining</span><span data-fr="Statistiques" class="skill-badge">Statistics</span><span class="skill-badge">Power BI</span><span class="skill-badge">NumPy</span><span class="skill-badge">pandas</span><span class="skill-badge">Matplotlib</span></div>
                 </div>
                 <div class="skill-category glass-card">
-                    <h3><i class="fas fa-brain"></i> Machine learning</h3>
-                    <div class="skill-items"><span class="skill-badge">Machine learning</span><span class="skill-badge">scikit-learn</span><span class="skill-badge">PyTorch</span></div>
+                    <h3 data-fr="Apprentissage automatique"><i class="fas fa-brain"></i> Machine learning</h3>
+                    <div class="skill-items"><span data-fr="Apprentissage automatique" class="skill-badge">Machine learning</span><span class="skill-badge">scikit-learn</span><span class="skill-badge">PyTorch</span></div>
                 </div>
                 <div class="skill-category glass-card">
-                    <h3><i class="fas fa-robot"></i> AI applications</h3>
-                    <div class="skill-items"><span class="skill-badge">LangChain</span><span class="skill-badge">LangGraph</span><span class="skill-badge">CrewAI</span><span class="skill-badge">RAG</span></div>
+                    <h3 data-fr="Applications de l’IA"><i class="fas fa-robot"></i> AI applications</h3>
+                    <div class="skill-items"><span class="skill-badge">LangChain</span><span class="skill-badge">LangGraph</span><span class="skill-badge">CrewAI</span><span data-fr="API OpenAI" class="skill-badge">OpenAI API</span><span data-fr="API Anthropic" class="skill-badge">Anthropic API</span><span class="skill-badge">RAG</span></div>
                 </div>
                 <div class="skill-category glass-card">
-                    <h3><i class="fas fa-server"></i> Web &amp; APIs</h3>
-                    <div class="skill-items"><span class="skill-badge">Flask</span><span class="skill-badge">FastAPI</span><span class="skill-badge">REST APIs</span><span class="skill-badge">React</span><span class="skill-badge">Streamlit</span><span class="skill-badge">HTML/CSS</span></div>
+                    <h3 data-fr="Web et API"><i class="fas fa-server"></i> Web &amp; APIs</h3>
+                    <div class="skill-items"><span class="skill-badge">Flask</span><span class="skill-badge">FastAPI</span><span data-fr="API REST" class="skill-badge">REST APIs</span><span class="skill-badge">React</span><span class="skill-badge">Streamlit</span><span class="skill-badge">HTML/CSS</span></div>
                 </div>
                 <div class="skill-category glass-card">
-                    <h3><i class="fas fa-tools"></i> Tools &amp; automation</h3>
-                    <div class="skill-items"><span class="skill-badge">Git</span><span class="skill-badge">GitHub</span><span class="skill-badge">Linux</span><span class="skill-badge">Docker</span><span class="skill-badge">n8n</span></div>
+                    <h3 data-fr="Outils et automatisation"><i class="fas fa-tools"></i> Tools &amp; automation</h3>
+                    <div class="skill-items"><span class="skill-badge">Git</span><span class="skill-badge">GitHub</span><span class="skill-badge">Linux</span><span class="skill-badge">Docker</span><span class="skill-badge">n8n</span><span class="skill-badge">Photoshop</span><span data-fr="Graphisme" class="skill-badge">Graphic Design</span></div>
                 </div>
     
             </div>
@@ -189,7 +195,7 @@
     <!-- Projects Section -->
     <section id="projects" class="section projects-section">
         <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
+            <h2 data-fr="Projets à découvrir" class="section-title">Featured Projects</h2>
             <div class="projects-grid">
                 <!-- Project Card 1 -->
                 <div class="project-card glass-card">
@@ -201,16 +207,16 @@
                     <div class="project-content">
                         <div class="project-heading">
                             <div>
-                                <p class="project-category">Machine Learning</p>
-                                <h3>World Cup 2026 Predictor & Tournament Simulator</h3>
+                                <p data-fr="Apprentissage automatique" class="project-category">Machine Learning</p>
+                                <h3 data-fr="Coupe du monde 2026 — Pronostics et simulation du tournoi">World Cup 2026 Predictor & Tournament Simulator</h3>
                             </div>
                             <span class="project-year">2026</span>
                         </div>
-                        <p>Built and deployed an ML dashboard to predict match outcomes and simulate group and knockout stages.</p>
+                        <p data-fr="J’ai développé et déployé un tableau de bord qui utilise un modèle prédictif pour anticiper les résultats des matchs et simuler le tournoi, des poules à la finale.">Built and deployed an ML dashboard to predict match outcomes and simulate group and knockout stages.</p>
                         <div class="project-features">
-                            <span class="feature">Match Outcome Prediction</span>
-                            <span class="feature">Tournament Simulation</span>
-                            <span class="feature">Interactive ML Dashboard</span>
+                            <span data-fr="Pronostics des matchs" class="feature">Match Outcome Prediction</span>
+                            <span data-fr="Simulation du tournoi" class="feature">Tournament Simulation</span>
+                            <span data-fr="Tableau de bord interactif" class="feature">Interactive ML Dashboard</span>
                         </div>
                         <div class="project-tech">
                             <span class="tech-badge">Python</span>
@@ -221,9 +227,10 @@
                             <span class="tech-badge">Git</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://world-cup2026.streamlit.app/" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <a data-fr="Voir le site" href="https://world-cup2026.streamlit.app/" target="_blank" rel="noopener noreferrer" class="project-link">
                                 <i class="fas fa-external-link-alt"></i> Visit Site
                             </a>
+                            <a href="https://github.com/issabengassem/World-Cup-2026-Predictor" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -238,28 +245,29 @@
                     <div class="project-content">
                         <div class="project-heading">
                             <div>
-                                <p class="project-category">Full-Stack Development</p>
+                                <p data-fr="Développement full stack" class="project-category">Full-Stack Development</p>
                                 <h3>ReserveCut</h3>
-                                <p class="project-subtitle">Barbershop Reservation Platform</p>
+                                <p data-fr="Réservation en ligne pour salons de coiffure" class="project-subtitle">Barbershop Reservation Platform</p>
                             </div>
                             <span class="project-year">2026</span>
                         </div>
-                        <p>Developed a full-stack booking platform with client scheduling, relational database design, and REST API integration.</p>
+                        <p data-fr="J’ai développé une plateforme de prise de rendez-vous, conçu la base de données relationnelle et intégré une API REST pour gérer les réservations.">Developed a full-stack booking platform with client scheduling, relational database design, and REST API integration.</p>
                         <div class="project-features">
-                            <span class="feature">Client Scheduling</span>
-                            <span class="feature">Relational Database Design</span>
-                            <span class="feature">REST API Integration</span>
+                            <span data-fr="Prise de rendez-vous" class="feature">Client Scheduling</span>
+                            <span data-fr="Modélisation relationnelle" class="feature">Relational Database Design</span>
+                            <span data-fr="Intégration d’une API REST" class="feature">REST API Integration</span>
                         </div>
                         <div class="project-tech">
                             <span class="tech-badge">Java</span>
                             <span class="tech-badge">JavaScript</span>
                             <span class="tech-badge">MySQL</span>
-                            <span class="tech-badge">REST API</span>
+                            <span data-fr="API REST" class="tech-badge">REST API</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://reservecut.me/" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <a data-fr="Voir le site" href="https://reservecut.me/" target="_blank" rel="noopener noreferrer" class="project-link">
                                 <i class="fas fa-external-link-alt"></i> Visit Site
                             </a>
+                            <a href="https://github.com/issabengassem/rc" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -274,29 +282,30 @@
                     <div class="project-content">
                         <div class="project-heading">
                             <div>
-                                <p class="project-category">Web & Digital</p>
+                                <p data-fr="Web et numérique" class="project-category">Web & Digital</p>
                                 <h3>Tattoo Marrakech Ink</h3>
-                                <p class="project-subtitle">E-commerce Website</p>
+                                <p data-fr="Site de commerce en ligne" class="project-subtitle">E-commerce Website</p>
                             </div>
                             <span class="project-year">2025</span>
                         </div>
-                        <p>Created a responsive e-commerce website with product catalog, booking forms, branding, SEO, and social media management.</p>
-                        <p>I automated WhatsApp replies to help handle routine customer questions.</p>
+                        <p data-fr="J’ai créé un site marchand adapté aux mobiles avec catalogue et formulaires de réservation. J’ai aussi travaillé sur l’identité visuelle, le référencement et la gestion des réseaux sociaux.">Created a responsive e-commerce website with product catalog, booking forms, branding, SEO, and social media management.</p>
+                        <p data-fr="J’ai automatisé les réponses aux questions fréquentes des clients sur WhatsApp.">I automated WhatsApp replies to help handle routine customer questions.</p>
                         <div class="project-features">
-                            <span class="feature">Product Catalog</span>
-                            <span class="feature">Booking Forms</span>
-                            <span class="feature">SEO and Branding</span>
+                            <span data-fr="Catalogue de produits" class="feature">Product Catalog</span>
+                            <span data-fr="Formulaires de réservation" class="feature">Booking Forms</span>
+                            <span data-fr="Référencement et identité visuelle" class="feature">SEO and Branding</span>
                         </div>
                         <div class="project-tech">
-                            <span class="tech-badge">Web Development</span>
+                            <span data-fr="Développement web" class="tech-badge">Web Development</span>
                             <span class="tech-badge">Photoshop</span>
                             <span class="tech-badge">SEO</span>
-                            <span class="tech-badge">Social Media Management</span>
+                            <span data-fr="Gestion des réseaux sociaux" class="tech-badge">Social Media Management</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://tattomarrakechink.store/" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <a data-fr="Voir le site" href="https://tattoomarrakechink.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-link">
                                 <i class="fas fa-external-link-alt"></i> Visit Site
                             </a>
+                            <a href="https://github.com/issabengassem/tatto1" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -311,17 +320,17 @@
                     <div class="project-content">
                         <div class="project-heading">
                             <div>
-                                <p class="project-category">Machine Learning Deployment</p>
-                                <h3>Student Performance Prediction</h3>
-                                <p class="project-subtitle">FastAPI Prediction System</p>
+                                <p data-fr="Déploiement de modèles prédictifs" class="project-category">Machine Learning Deployment</p>
+                                <h3 data-fr="Prédiction des résultats scolaires">Student Performance Prediction</h3>
+                                <p data-fr="Système de prédiction avec FastAPI" class="project-subtitle">FastAPI Prediction System</p>
                             </div>
                             <span class="project-year">2026</span>
                         </div>
-                        <p>Built and deployed an end-to-end ML system that predicts student performance categories from academic and extracurricular factors.</p>
+                        <p data-fr="J’ai conçu et déployé un système qui prédit le niveau de performance des élèves à partir de leurs résultats scolaires et de leurs activités extrascolaires.">Built and deployed an end-to-end ML system that predicts student performance categories from academic and extracurricular factors.</p>
                         <div class="project-features">
-                            <span class="feature">Model Comparison</span>
-                            <span class="feature">REST Prediction API</span>
-                            <span class="feature">Connected Web Interface</span>
+                            <span data-fr="Comparaison de modèles" class="feature">Model Comparison</span>
+                            <span data-fr="API REST de prédiction" class="feature">REST Prediction API</span>
+                            <span data-fr="Interface web connectée" class="feature">Connected Web Interface</span>
                         </div>
                         <div class="project-tech">
                             <span class="tech-badge">Python</span>
@@ -332,10 +341,10 @@
                             <span class="tech-badge">Render</span>
                         </div>
                         <div class="project-links project-links-3">
-                            <a href="https://student-performance-prediction-2-b0tf.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <a data-fr="Démo en ligne" href="https://student-performance-prediction-2-b0tf.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-link">
                                 <i class="fas fa-external-link-alt"></i> Live Demo
                             </a>
-                            <a href="https://student-performance-prediction-1-0cud.onrender.com/docs" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <a data-fr="Doc. de l’API" href="https://student-performance-prediction-1-0cud.onrender.com/docs" target="_blank" rel="noopener noreferrer" class="project-link">
                                 <i class="fas fa-book-open"></i> API Docs
                             </a>
                             <a href="https://github.com/issabengassem/student_performance_prediction" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -351,18 +360,19 @@
                     <div class="project-content">
                         <div class="project-heading">
                             <div>
-                                <p class="project-category">Data Engineering</p>
-                                <h3>Atlas Distribution Data Warehouse</h3>
+                                <p data-fr="Ingénierie des données" class="project-category">Data Engineering</p>
+                                <h3 data-fr="Entrepôt de données Atlas Distribution">Atlas Distribution Data Warehouse</h3>
                             </div>
                             <span class="project-year">2026</span>
                         </div>
-                        <p>The pipeline processed 418,953 sales rows, rejected 342 with unknown product codes, and loaded 418,611 into MySQL. The warehouse has four dimensions covering 731 dates, 13 stores, 162 products, and 2,601 customers.</p>
-                        <p>The Power BI sales dashboard helps analysts compare revenue and margin across stores, products, and customers.</p>
+                        <p data-fr="Sur 418 953 lignes de ventes, le pipeline en a écarté 342 dont les codes produits étaient inconnus et en a chargé 418 611 dans MySQL. L’entrepôt comporte quatre dimensions regroupant 731 dates, 13 magasins, 162 produits et 2 601 clients.">The pipeline processed 418,953 sales rows, rejected 342 with unknown product codes, and loaded 418,611 into MySQL. The warehouse has four dimensions covering 731 dates, 13 stores, 162 products, and 2,601 customers.</p>
+                        <p data-fr="Le tableau de bord Power BI permet aux analystes de comparer le chiffre d’affaires et la marge par magasin, produit et client.">The Power BI sales dashboard helps analysts compare revenue and margin across stores, products, and customers.</p>
                         <p class="project-tech">MySQL &middot; Pentaho Data Integration &middot; Power BI</p>
                         <div class="project-links">
-                            <a href="assets/Atlas_dashboard_bi.pdf" class="project-link">Dashboard (PDF)</a>
-                            <a href="assets/Rapport-Atlas-Distribution.pdf" class="project-link">Project report (PDF)</a>
-                            <a href="assets/atlas-distribution-data-warehouse-music-layout-fixed.mp4" class="project-link">Project video </a>
+                            <a data-fr="Tableau de bord (PDF)" href="assets/Atlas_dashboard_bi.pdf" target="_blank" rel="noopener noreferrer" class="project-link">Dashboard (PDF)</a>
+                            <a data-fr="Rapport (PDF)" href="assets/Rapport-Atlas-Distribution.pdf" target="_blank" rel="noopener noreferrer" class="project-link">Project report (PDF)</a>
+                            <a data-fr="Vidéo du projet" href="assets/atlas-distribution-data-warehouse-music-layout-fixed.mp4" target="_blank" rel="noopener noreferrer" class="project-link">Project video </a>
+                            <a href="https://github.com/issabengassem/dwh_project" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -374,15 +384,16 @@
                     <div class="project-content">
                         <div class="project-heading">
                             <div>
-                                <p class="project-category">Lead Automation</p>
-                                <h3>Tuiglo &mdash; Brand Landing Page &amp; Lead Automation</h3>
+                                <p data-fr="Automatisation commerciale" class="project-category">Lead Automation</p>
+                                <h3 data-fr="Tuiglo — Site vitrine et gestion automatisée des prospects">Tuiglo &mdash; Brand Landing Page &amp; Lead Automation</h3>
                             </div>
                             <span class="project-year">2026</span>
                         </div>
-                        <p>I founded this Moroccan bag brand and built its Arabic-first website. An n8n workflow extracts phone numbers from comments and messages, matches products, and sorts leads as Hot, Warm, or Cold in Google Sheets. This makes follow-up faster and easier by reducing manual sorting.</p>
+                        <p data-fr="J’ai fondé cette marque marocaine de sacs et créé son site en arabe. Avec n8n, j’extrais les numéros de téléphone des commentaires et messages, puis j’associe chaque demande à un produit. Les prospects sont classés dans Google Sheets selon leur niveau d’intérêt pour faciliter les relances.">I founded this Moroccan bag brand and built its Arabic-first website. An n8n workflow extracts phone numbers from comments and messages, matches products, and sorts leads as Hot, Warm, or Cold in Google Sheets. This makes follow-up faster and easier by reducing manual sorting.</p>
                         <p class="project-tech">React &middot; Tailwind CSS &middot; n8n &middot; Google Sheets</p>
                         <div class="project-links">
-                            <a href="https://tuiglo.netlify.app/" class="project-link" target="_blank" rel="noopener noreferrer">Visit Tuiglo</a>
+                            <a data-fr="Voir Tuiglo" href="https://tuiglo.netlify.app/" class="project-link" target="_blank" rel="noopener noreferrer">Visit Tuiglo</a>
+                            <a href="https://github.com/issabengassem/tuiglo-store" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -393,18 +404,18 @@
     <!-- Certificates Section -->
     <section id="certificates" class="section certificates-section">
         <div class="container">
-            <h2 class="section-title">Certifications & Achievements</h2>
+            <h2 data-fr="Certifications et réalisations" class="section-title">Certifications & Achievements</h2>
             <div class="certificates-grid">
                 <div class="certificate-card glass-card">
                     <div class="certificate-header">
                         <div class="certificate-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
-                        <div class="certificate-badge">Databases</div>
+                        <div data-fr="Bases de données" class="certificate-badge">Databases</div>
                     </div>
                     <div class="certificate-info">
-                        <h3>Intermediate SQL</h3>
+                        <h3 data-fr="SQL intermédiaire">Intermediate SQL</h3>
                         <p class="certificate-issuer"><i class="fas fa-institution"></i> DataCamp</p>
-                        <p class="certificate-date"><i class="fas fa-calendar"></i> October 24, 2026</p>
-                        <a class="certificate-download" href="assets/certificate_sql_interm.pdf" target="_blank" rel="noopener noreferrer">
+                        <p data-fr="24 octobre 2026" class="certificate-date"><i class="fas fa-calendar"></i> October 24, 2026</p>
+                        <a data-fr="Voir le certificat" class="certificate-download" href="assets/certificate_sql_interm.pdf" target="_blank" rel="noopener noreferrer">
                             <i class="fas fa-eye"></i> View Certificate
                         </a>
                     </div>
@@ -415,16 +426,16 @@
                         <div class="certificate-icon">
                             <i class="fas fa-award"></i>
                         </div>
-                        <div class="certificate-badge">Career Development</div>
+                        <div data-fr="Développement professionnel" class="certificate-badge">Career Development</div>
                     </div>
                     <div class="certificate-info">
                         <h3>JA Steer Your Career</h3>
                         <p class="certificate-issuer"><i class="fas fa-institution"></i> INJAZ Al-Maghrib</p>
-                        <p class="certificate-date"><i class="fas fa-calendar"></i> May 10, 2024</p>
-                        <p class="certificate-desc">Career development and professional guidance program</p>
-                        <button type="button" onclick="openCertificateModal('Certificate_injaz.pdf', 'JA Steer Your Career')" class="certificate-download" title="View Certificate">
+                        <p data-fr="10 mai 2024" class="certificate-date"><i class="fas fa-calendar"></i> May 10, 2024</p>
+                        <p data-fr="Programme d’orientation et de développement professionnel" class="certificate-desc">Career development and professional guidance program</p>
+                        <a data-fr="Voir le certificat" class="certificate-download" href="Certificate_injaz.pdf" target="_blank" rel="noopener noreferrer">
                             <i class="fas fa-eye"></i> View Certificate
-                        </button>
+                        </a>
                     </div>
                 </div>
 
@@ -434,16 +445,16 @@
                         <div class="certificate-icon">
                             <i class="fas fa-code"></i>
                         </div>
-                        <div class="certificate-badge">Programming</div>
+                        <div data-fr="Programmation" class="certificate-badge">Programming</div>
                     </div>
                     <div class="certificate-info">
-                        <h3>Intermediate Python</h3>
+                        <h3 data-fr="Python intermédiaire">Intermediate Python</h3>
                         <p class="certificate-issuer"><i class="fas fa-institution"></i> DataCamp</p>
-                        <p class="certificate-date"><i class="fas fa-calendar"></i> March 17, 2026</p>
-                        <p class="certificate-desc">Advanced Python programming skills and techniques</p>
-                        <button type="button" onclick="openCertificateModal('certificate_py_interm.pdf', 'Intermediate Python')" class="certificate-download" title="View Certificate">
+                        <p data-fr="17 mars 2026" class="certificate-date"><i class="fas fa-calendar"></i> March 17, 2026</p>
+                        <p data-fr="Techniques avancées de programmation en Python" class="certificate-desc">Advanced Python programming skills and techniques</p>
+                        <a data-fr="Voir le certificat" class="certificate-download" href="certificate_py_interm.pdf" target="_blank" rel="noopener noreferrer">
                             <i class="fas fa-eye"></i> View Certificate
-                        </button>
+                        </a>
                     </div>
                 </div>
 
@@ -453,16 +464,16 @@
                         <div class="certificate-icon">
                             <i class="fas fa-brain"></i>
                         </div>
-                        <div class="certificate-badge">Machine Learning</div>
+                        <div data-fr="Apprentissage automatique" class="certificate-badge">Machine Learning</div>
                     </div>
                     <div class="certificate-info">
-                        <h3>Machine Learning with Scikit-learn</h3>
+                        <h3 data-fr="Apprentissage automatique avec Scikit-learn">Machine Learning with Scikit-learn</h3>
                         <p class="certificate-issuer"><i class="fas fa-institution"></i> DataCamp</p>
-                        <p class="certificate-date"><i class="fas fa-file-circle-check"></i> Credential available</p>
-                        <p class="certificate-desc">Practical machine learning workflows using scikit-learn models and evaluation techniques</p>
-                        <button type="button" onclick="openCertificateModal('certificate_ML_with_sickitlearn.pdf', 'Machine Learning with Scikit-learn')" class="certificate-download" title="View Certificate">
+                        <p data-fr="Certificat disponible" class="certificate-date"><i class="fas fa-file-circle-check"></i> Credential available</p>
+                        <p data-fr="Création et évaluation de modèles d’apprentissage automatique avec scikit-learn" class="certificate-desc">Practical machine learning workflows using scikit-learn models and evaluation techniques</p>
+                        <a data-fr="Voir le certificat" class="certificate-download" href="certificate_ML_with_sickitlearn.pdf" target="_blank" rel="noopener noreferrer">
                             <i class="fas fa-eye"></i> View Certificate
-                        </button>
+                        </a>
                     </div>
                 </div>
 
@@ -472,16 +483,16 @@
                         <div class="certificate-icon">
                             <i class="fas fa-table"></i>
                         </div>
-                        <div class="certificate-badge">Data Analysis</div>
+                        <div data-fr="Analyse de données" class="certificate-badge">Data Analysis</div>
                     </div>
                     <div class="certificate-info">
                         <h3>Pandas</h3>
                         <p class="certificate-issuer"><i class="fas fa-institution"></i> Kaggle</p>
-                        <p class="certificate-date"><i class="fas fa-file-circle-check"></i> Credential available</p>
-                        <p class="certificate-desc">Hands-on Pandas practice for cleaning, transforming, and analyzing tabular datasets</p>
-                        <button type="button" onclick="openCertificateModal('kaggle - Pandas.png', 'Pandas')" class="certificate-download" title="View Certificate">
+                        <p data-fr="Certificat disponible" class="certificate-date"><i class="fas fa-file-circle-check"></i> Credential available</p>
+                        <p data-fr="Nettoyage, transformation et analyse de données tabulaires avec Pandas" class="certificate-desc">Hands-on Pandas practice for cleaning, transforming, and analyzing tabular datasets</p>
+                        <a data-fr="Voir le certificat" class="certificate-download" href="assets/documents/kaggle%20-%20Pandas.webp" data-download="kaggle%20-%20Pandas.png" target="_blank" rel="noopener noreferrer">
                             <i class="fas fa-eye"></i> View Certificate
-                        </button>
+                        </a>
                     </div>
                 </div>
 
@@ -494,13 +505,13 @@
                         <div class="certificate-badge">Marketing</div>
                     </div>
                     <div class="certificate-info">
-                        <h3>Digital Marketing Basics</h3>
+                        <h3 data-fr="Fondamentaux du marketing numérique">Digital Marketing Basics</h3>
                         <p class="certificate-issuer"><i class="fas fa-institution"></i> Google & INJAZ</p>
-                        <p class="certificate-date"><i class="fas fa-calendar"></i> May 10, 2024</p>
-                        <p class="certificate-desc">Fundamentals of internet marketing and digital strategy</p>
-                        <button type="button" onclick="openCertificateModal('Certificate _Maharat_Min_Google.pdf', 'Digital Marketing Basics')" class="certificate-download" title="View Certificate">
+                        <p data-fr="10 mai 2024" class="certificate-date"><i class="fas fa-calendar"></i> May 10, 2024</p>
+                        <p data-fr="Fondamentaux du marketing en ligne et de la stratégie numérique" class="certificate-desc">Fundamentals of internet marketing and digital strategy</p>
+                        <a data-fr="Voir le certificat" class="certificate-download" href="Certificate%20_Maharat_Min_Google.pdf" target="_blank" rel="noopener noreferrer">
                             <i class="fas fa-eye"></i> View Certificate
-                        </button>
+                        </a>
                     </div>
                 </div>
 
@@ -510,16 +521,16 @@
                         <div class="certificate-icon">
                             <i class="fab fa-python"></i>
                         </div>
-                        <div class="certificate-badge">Programming</div>
+                        <div data-fr="Programmation" class="certificate-badge">Programming</div>
                     </div>
                     <div class="certificate-info">
-                        <h3>Introduction to Python</h3>
+                        <h3 data-fr="Introduction à Python">Introduction to Python</h3>
                         <p class="certificate-issuer"><i class="fas fa-institution"></i> Sololearn</p>
-                        <p class="certificate-date"><i class="fas fa-file-circle-check"></i> Credential available</p>
-                        <p class="certificate-desc">Core Python programming foundations for data and automation workflows</p>
-                        <button type="button" onclick="openCertificateModal('solo_learn_intro_to_py.pdf', 'Introduction to Python')" class="certificate-download" title="View Certificate">
+                        <p data-fr="Certificat disponible" class="certificate-date"><i class="fas fa-file-circle-check"></i> Credential available</p>
+                        <p data-fr="Bases de Python pour le traitement de données et l’automatisation" class="certificate-desc">Core Python programming foundations for data and automation workflows</p>
+                        <a data-fr="Voir le certificat" class="certificate-download" href="solo_learn_intro_to_py.pdf" target="_blank" rel="noopener noreferrer">
                             <i class="fas fa-eye"></i> View Certificate
-                        </button>
+                        </a>
                     </div>
                 </div>
 
@@ -529,16 +540,16 @@
                         <div class="certificate-icon">
                             <i class="fab fa-python"></i>
                         </div>
-                        <div class="certificate-badge">Programming</div>
+                        <div data-fr="Programmation" class="certificate-badge">Programming</div>
                     </div>
                     <div class="certificate-info">
-                        <h3>Python Intermediate</h3>
+                        <h3 data-fr="Python intermédiaire">Python Intermediate</h3>
                         <p class="certificate-issuer"><i class="fas fa-institution"></i> Sololearn</p>
-                        <p class="certificate-date"><i class="fas fa-file-circle-check"></i> Credential available</p>
-                        <p class="certificate-desc">Intermediate Python practice supporting reusable code, data handling, and problem solving</p>
-                        <button type="button" onclick="openCertificateModal('solo_learn_py_interm.pdf', 'Python Intermediate')" class="certificate-download" title="View Certificate">
+                        <p data-fr="Certificat disponible" class="certificate-date"><i class="fas fa-file-circle-check"></i> Credential available</p>
+                        <p data-fr="Pratique de Python pour écrire du code réutilisable, manipuler les données et résoudre des problèmes" class="certificate-desc">Intermediate Python practice supporting reusable code, data handling, and problem solving</p>
+                        <a data-fr="Voir le certificat" class="certificate-download" href="solo_learn_py_interm.pdf" target="_blank" rel="noopener noreferrer">
                             <i class="fas fa-eye"></i> View Certificate
-                        </button>
+                        </a>
                     </div>
                 </div>
 
@@ -548,16 +559,16 @@
                         <div class="certificate-icon">
                             <i class="fas fa-database"></i>
                         </div>
-                        <div class="certificate-badge">Data</div>
+                        <div data-fr="Données" class="certificate-badge">Data</div>
                     </div>
                     <div class="certificate-info">
-                        <h3>SQL Intermediate</h3>
+                        <h3 data-fr="SQL intermédiaire">SQL Intermediate</h3>
                         <p class="certificate-issuer"><i class="fas fa-institution"></i> Sololearn</p>
-                        <p class="certificate-date"><i class="fas fa-file-circle-check"></i> Credential available</p>
-                        <p class="certificate-desc">Relational querying, joins, aggregation, and SQL skills for data engineering tasks</p>
-                        <button type="button" onclick="openCertificateModal('solo_learn_sql_interm.pdf', 'SQL Intermediate')" class="certificate-download" title="View Certificate">
+                        <p data-fr="Certificat disponible" class="certificate-date"><i class="fas fa-file-circle-check"></i> Credential available</p>
+                        <p data-fr="Requêtes, jointures et agrégations SQL pour l’ingénierie des données" class="certificate-desc">Relational querying, joins, aggregation, and SQL skills for data engineering tasks</p>
+                        <a data-fr="Voir le certificat" class="certificate-download" href="solo_learn_sql_interm.pdf" target="_blank" rel="noopener noreferrer">
                             <i class="fas fa-eye"></i> View Certificate
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -566,24 +577,24 @@
 
     <section id="experience" class="section" aria-labelledby="experience-title">
         <div class="container">
-            <h2 id="experience-title" class="section-title">Experience</h2>
+            <h2 data-fr="Expérience" id="experience-title" class="section-title">Experience</h2>
             <div class="education-timeline">
                 <article class="timeline-item glass-card">
                     <div class="timeline-marker" aria-hidden="true"></div>
                     <div class="timeline-content">
-                        <h3>AI Agent Intern</h3>
-                        <p class="institution">3D Smart Factory &middot; Remote</p>
-                        <p class="date">July&ndash;August 2026</p>
-                        <p class="description">Contributed to an AI agent project.</p>
+                        <h3 data-fr="Stage en développement d’agents IA">AI Agent Intern</h3>
+                        <p data-fr="3D Smart Factory · À distance" class="institution">3D Smart Factory &middot; Remote</p>
+                        <p data-fr="Juillet – août 2026" class="date">July&ndash;August 2026</p>
+                        <p data-fr="Participation à un projet de développement d’un agent IA." class="description">Contributed to an AI agent project.</p>
                     </div>
                 </article>
                 <article class="timeline-item glass-card">
                     <div class="timeline-marker" aria-hidden="true"></div>
                     <div class="timeline-content">
-                        <h3>Web Development Intern</h3>
-                        <p class="institution">Vala Bleu &middot; Remote</p>
-                        <p class="date">June 2026</p>
-                        <p class="description">Built a website with React and Tailwind CSS for the frontend and Node.js and Express for the backend.</p>
+                        <h3 data-fr="Stage en développement web">Web Development Intern</h3>
+                        <p data-fr="Vala Bleu · À distance" class="institution">Vala Bleu &middot; Remote</p>
+                        <p data-fr="Juin 2026" class="date">June 2026</p>
+                        <p data-fr="Développement d’un site web avec React et Tailwind CSS côté client, et Node.js et Express côté serveur." class="description">Built a website with React and Tailwind CSS for the frontend and Node.js and Express for the backend.</p>
                     </div>
                 </article>
             </div>
@@ -593,34 +604,34 @@
     <!-- Education Section -->
     <section id="education" class="section education-section">
         <div class="container">
-            <h2 class="section-title">Education</h2>
+            <h2 data-fr="Formation" class="section-title">Education</h2>
             <div class="education-timeline">
                 <div class="timeline-item glass-card">
                     <div class="timeline-marker"></div>
                     <div class="timeline-content">
-                        <h3>Engineering Cycle &mdash; Data Science &amp; AI</h3>
+                        <h3 data-fr="Cycle ingénieur — Science des données et IA">Engineering Cycle &mdash; Data Science &amp; AI</h3>
                         <p class="institution">ENSA Agadir</p>
-                        <p class="date">2025 - Present</p>
-                        <p class="description">Specializing in artificial intelligence, machine learning, and big data technologies. Expected graduation in June 2028.</p>
+                        <p data-fr="2025 – Aujourd’hui" class="date">2025 - Present</p>
+                        <p data-fr="Spécialisation en intelligence artificielle, apprentissage automatique et Big Data. Diplôme prévu en juin 2028." class="description">Specializing in artificial intelligence, machine learning, and big data technologies. Expected graduation in June 2028.</p>
                     </div>
                 </div>
 
                 <div class="timeline-item glass-card">
                     <div class="timeline-marker"></div>
                     <div class="timeline-content">
-                        <h3>Preparatory Classes for Engineering Sciences</h3>
+                        <h3 data-fr="Classes préparatoires aux sciences de l’ingénieur">Preparatory Classes for Engineering Sciences</h3>
                         <p class="institution">ENSA Agadir</p>
                         <p class="date">2022 - 2025</p>
-                        <p class="description">Strong foundation in mathematics, physics, and computer science.</p>
+                        <p data-fr="Formation approfondie en mathématiques, physique et informatique." class="description">Strong foundation in mathematics, physics, and computer science.</p>
                     </div>
                 </div>
 
                 <div class="timeline-item glass-card">
                     <div class="timeline-marker"></div>
                     <div class="timeline-content">
-                        <h3>Baccalaureate - Physical Sciences (Honors)</h3>
+                        <h3 data-fr="Baccalauréat en sciences physiques avec mention">Baccalaureate - Physical Sciences (Honors)</h3>
                         <p class="date">2022</p>
-                        <p class="description">Excellence in scientific studies at secondary education level.</p>
+                        <p data-fr="Parcours scientifique au lycée, obtenu avec mention." class="description">Excellence in scientific studies at secondary education level.</p>
                     </div>
                 </div>
             </div>
@@ -630,25 +641,25 @@
     <!-- Languages Section -->
     <section id="languages" class="section languages-section">
         <div class="container">
-            <h2 class="section-title">Languages</h2>
+            <h2 data-fr="Langues" class="section-title">Languages</h2>
             <div class="languages-grid">
                 <div class="language-card glass-card">
-                    <h3>Arabic</h3>
-                    <p class="proficiency">Native</p>
+                    <h3 data-fr="Arabe">Arabic</h3>
+                    <p data-fr="Langue maternelle" class="proficiency">Native</p>
                     <div class="proficiency-bar">
                         <div class="proficiency-fill" style="width: 100%"></div>
                     </div>
                 </div>
                 <div class="language-card glass-card">
-                    <h3>English</h3>
-                    <p class="proficiency">B2 - Advanced</p>
+                    <h3 data-fr="Anglais">English</h3>
+                    <p data-fr="B2 – Avancé" class="proficiency">B2 - Advanced</p>
                     <div class="proficiency-bar">
                         <div class="proficiency-fill" style="width: 80%"></div>
                     </div>
                 </div>
                 <div class="language-card glass-card">
-                    <h3>French</h3>
-                    <p class="proficiency">B1 - Intermediate</p>
+                    <h3 data-fr="Français">French</h3>
+                    <p data-fr="B1 – Intermédiaire" class="proficiency">B1 - Intermediate</p>
                     <div class="proficiency-bar">
                         <div class="proficiency-fill" style="width: 70%"></div>
                     </div>
@@ -660,18 +671,18 @@
     <!-- CV Section -->
     <section id="cv" class="section cv-section">
         <div class="container">
-            <h2 class="section-title">Download My CV</h2>
+            <h2 data-fr="Mon CV" class="section-title">My CV</h2>
             <div class="cv-card glass-card">
                 <div class="cv-content">
                     <div class="cv-icon">
                         <i class="fas fa-file-pdf"></i>
                     </div>
                     <div class="cv-text">
-                        <h3>My Curriculum Vitae</h3>
-                        <p>Download my full resume with detailed information about my education, experience, and skills.</p>
+                        <h3 data-fr="Mon curriculum vitæ">My Curriculum Vitae</h3>
+                        <p data-fr="Consultez ou téléchargez mon CV pour découvrir ma formation, mes expériences et mes compétences.">View or download my CV for details about my education, experience, and skills.</p>
                     </div>
-                    <a href="./issa-bengassem-ensaagadir-sdbdia2-english.pdf" download="Issa_Bengassem_CV.pdf" class="btn btn-primary">
-                        <i class="fas fa-download"></i> Download PDF
+                    <a data-fr="Voir mon CV" href="assets/documents/Issa-Bengassem-CV.pdf?v=89b3b4cf" data-download="issa-bengassem-ensaagadir-sdbdia2-english.pdf?v=89b3b4cf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <i class="fas fa-eye"></i> Open CV
                     </a>
                 </div>
             </div>
@@ -681,45 +692,46 @@
     <!-- Contact Section -->
     <section id="contact" class="section contact-section">
         <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
+            <h2 data-fr="Contact" class="section-title">Get In Touch</h2>
             <div class="contact-content">
                 <div class="contact-card glass-card">
-                    <h3>Let's Connect</h3>
-                    <p>I'm always open to new opportunities and interesting projects. Feel free to reach out!</p>
+                    <h3 data-fr="Prenons contact">Let's Connect</h3>
+                    <p data-fr="Vous avez un projet ou une opportunité à me proposer ? Écrivez-moi !">I'm always open to new opportunities and interesting projects. Feel free to reach out!</p>
                     
                     <div class="contact-methods">
-                        <a href="mailto:issa.bengassem@edu.uiz.ac.ma" class="contact-method" title="Send Email">
+                        <a data-fr-title="Envoyer un e-mail" href="mailto:issa.bengassem@edu.uiz.ac.ma" class="contact-method" title="Send Email">
                             <i class="fas fa-envelope"></i>
-                            <span>Email</span>
+                            <span data-fr="E-mail">Email</span>
                         </a>
-                        <a href="https://wa.me/212632151409?text=Hi%20Issa%2C%20I%20would%20like%20to%20connect%20with%20you" target="_blank" rel="noopener noreferrer" class="contact-method" title="Send WhatsApp Message">
+                        <a data-fr-title="Envoyer un message WhatsApp" data-fr-href="https://wa.me/212632151409?text=Bonjour%20Issa%2C%20je%20souhaite%20vous%20contacter." href="https://wa.me/212632151409?text=Hi%20Issa%2C%20I%20would%20like%20to%20connect%20with%20you" target="_blank" rel="noopener noreferrer" class="contact-method" title="Send WhatsApp Message">
                             <i class="fab fa-whatsapp"></i>
                             <span>WhatsApp</span>
                         </a>
-                        <a href="https://github.com/issabengassem" target="_blank" rel="noopener noreferrer" class="contact-method" title="Visit GitHub">
+                        <a data-fr-title="Voir mon profil GitHub" href="https://github.com/issabengassem" target="_blank" rel="noopener noreferrer" class="contact-method" title="Visit GitHub">
                             <i class="fab fa-github"></i>
                             <span>GitHub</span>
                         </a>
-                        <a href="https://www.linkedin.com/in/issa-bengassem-0b6713334" target="_blank" rel="noopener noreferrer" class="contact-method" title="Visit LinkedIn">
+                        <a data-fr-title="Voir mon profil LinkedIn" href="https://www.linkedin.com/in/issa-bengassem-0b6713334" target="_blank" rel="noopener noreferrer" class="contact-method" title="Visit LinkedIn">
                             <i class="fab fa-linkedin"></i>
                             <span>LinkedIn</span>
                         </a>
                     </div>
 
-                    <form class="contact-form" id="contact-form" action="javascript:void(0)">
+                    <button data-fr="Copier l’adresse" type="button" class="copy-address" hidden><i class="fas fa-copy" aria-hidden="true"></i> Copy email</button>
+                    <form class="contact-form" id="contact-form">
                         <div class="form-group">
-                            <label for="name">Your Name *</label>
-                            <input type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name" required aria-required="true" minlength="2">
+                            <label data-fr="Votre nom *" for="name">Your Name *</label>
+                            <input data-fr-placeholder="Votre nom complet" type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name" required aria-required="true" minlength="2">
                         </div>
                         <div class="form-group">
-                            <label for="email">Your Email *</label>
-                            <input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email" required aria-required="true">
+                            <label data-fr="Votre adresse e-mail *" for="email">Your Email *</label>
+                            <input data-fr-placeholder="Votre adresse e-mail" type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email" required aria-required="true">
                         </div>
                         <div class="form-group">
-                            <label for="message">Your Message *</label>
-                            <textarea id="message" name="message" placeholder="Type your message here..." rows="5" required aria-required="true" minlength="10"></textarea>
+                            <label data-fr="Votre message *" for="message">Your Message *</label>
+                            <textarea data-fr-placeholder="Écrivez votre message ici…" id="message" name="message" placeholder="Type your message here..." rows="5" required aria-required="true" minlength="10"></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-submit">
+                        <button data-fr="Envoyer le message" type="submit" class="btn btn-primary btn-submit">
                             <i class="fas fa-paper-plane"></i> Send Message
                         </button>
                     </form>
@@ -733,31 +745,15 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <p>&copy; <span id="current-year">2026</span> Issa Bengassem. All rights reserved.</p>
-            <p>Crafted with <i class="fas fa-heart"></i> using modern web technologies.</p>
+            <p>&copy; <span id="current-year">2026</span> <bdi data-fr="Issa Bengassem. Tous droits réservés.">Issa Bengassem. All rights reserved.</bdi></p>
+            <p><bdi data-fr="Créé avec">Crafted with</bdi> <i class="fas fa-heart"></i> <bdi data-fr="grâce aux technologies web modernes.">using modern web technologies.</bdi></p>
         </div>
     </footer>
 
-    <!-- Certificate Modal -->
-    <div id="certificateModal" class="certificate-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
-        <div class="modal-content glass-card">
-            <div class="modal-header">
-                <h2 id="modalTitle">Certificate</h2>
-                <button type="button" class="modal-close" aria-label="Close modal">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="modal-body">
-                <embed id="certificatePdf" src="" type="application/pdf" width="100%" height="600px" />
-                <img id="certificateImage" class="certificate-image" src="" alt="" hidden>
-            </div>
-            <div class="modal-footer">
-                <a id="certificateDownload" href="#" download class="btn btn-primary">
-                    <i class="fas fa-download"></i> <span>Download File</span>
-                </a>
-            </div>
-        </div>
-    </div>
+    <dialog class="document-view" aria-labelledby="viewer-title">
+        <header><h2 id="viewer-title"></h2><button data-fr-aria-label="Fermer" type="button" aria-label="Close" autofocus>×</button></header>
+        <div class="viewer-body"></div>
+    </dialog>
 
     <script type="application/ld+json">
         {
@@ -766,7 +762,7 @@
             "name": "Issa Bengassem",
             "jobTitle": "Data Science and Artificial Intelligence Engineer",
             "email": "issa.bengassem@edu.uiz.ac.ma",
-            "image": "me.png",
+            "image": "assets/portrait.webp",
             "sameAs": [
                 "https://github.com/issabengassem",
                 "https://www.linkedin.com/in/issa-bengassem-0b6713334"
@@ -780,7 +776,6 @@
             ]
         }
     </script>
-    <script src="script.js"></script>
-    <script src="interactions.js"></script>
+
 </body>
 </html>
